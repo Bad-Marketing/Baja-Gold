@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baja Gold — Sea Salt Competitive Landscape</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root {
+    --black: #000000;
+    --charcoal: #1A1A1A;
+    --charcoal-2: #222222;
+    --mid-grey: #8A8A8A;
+    --light-grey: #E5E5E5;
+    --border: rgba(255,255,255,0.07);
+    --white: #FFFFFF;
+    --red: #CC1100;
+    --oxblood: #5E080F;
+    --gold: #D4AF37;
+    --redmond: #E07B39;
+    --celtic: #5C9E6B;
+    --cat-bag: #CC1100;
+    --cat-shaker: #B0B0B0;
+    --cat-season: #D4AF37;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Archivo', sans-serif;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--red);
+    background: linear-gradient(120deg, #000 55%, #180002 100%);
+  }
+
+  .bad-wordmark { display: flex; flex-direction: column; line-height: 1; gap: 2px; }
+  .bad-word {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 34px;
+    color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .marketing-word {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+
+  .header-center { text-align: center; flex: 1; padding: 0 40px; }
+  .report-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--red);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .report-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 22px;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1.1;
+  }
+
+  .header-right { text-align: right; }
+  .header-meta-label {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: var(--mid-grey);
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .header-meta-value {
+    font-size: 13px;
+    color: var(--light-grey);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .header-meta-value:last-child { margin-bottom: 0; }
+
+  /* ── LAYOUT ── */
+  .main {
+    padding: 48px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+
+  .section { margin-bottom: 64px; }
+
+  .section-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    color: var(--red);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 5px;
+  }
+  .section-title {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 18px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--charcoal);
+    border-radius: 10px;
+    padding: 28px;
+  }
+
+  .card-title {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--mid-grey);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  /* ── BRAND KPI ROW ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .brand-kpi {
+    background: var(--charcoal);
+    border-radius: 10px;
+    padding: 28px;
+    border-top: 3px solid;
+    position: relative;
+    overflow: hidden;
+  }
+  .brand-kpi.baja { border-top-color: var(--gold); }
+  .brand-kpi.redmond { border-top-color: var(--redmond); }
+  .brand-kpi.celtic { border-top-color: var(--celtic); }
+
+  .brand-kpi::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    opacity: 0.04;
+    transform: translate(30px, -30px);
+  }
+  .brand-kpi.baja::after { background: var(--gold); }
+  .brand-kpi.redmond::after { background: var(--redmond); }
+  .brand-kpi.celtic::after { background: var(--celtic); }
+
+  .kpi-brand-name {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .brand-kpi.baja .kpi-brand-name { color: var(--gold); }
+  .brand-kpi.redmond .kpi-brand-name { color: var(--redmond); }
+  .brand-kpi.celtic .kpi-brand-name { color: var(--celtic); }
+
+  .kpi-revenue {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 40px;
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+  .brand-kpi.baja .kpi-revenue { color: var(--gold); }
+  .brand-kpi.redmond .kpi-revenue { color: var(--redmond); }
+  .brand-kpi.celtic .kpi-revenue { color: var(--celtic); }
+
+  .kpi-revenue-label {
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    margin-bottom: 20px;
+  }
+
+  .kpi-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .kpi-stat {
+    background: rgba(255,255,255,0.04);
+    padding: 11px 14px;
+    border-radius: 6px;
+  }
+  .kpi-stat-val {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 18px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+  .kpi-stat-label {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+  }
+
+  /* Market share bar */
+  .market-share-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .ms-label {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    white-space: nowrap;
+  }
+  .ms-bar-track {
+    flex: 1;
+    height: 5px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .ms-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+  }
+  .ms-pct {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .brand-kpi.baja .ms-pct { color: var(--gold); }
+  .brand-kpi.redmond .ms-pct { color: var(--redmond); }
+  .brand-kpi.celtic .ms-pct { color: var(--celtic); }
+
+  /* ── LEGEND ── */
+  .legend-row {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--light-grey);
+  }
+  .legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  /* ── DONUT GRID ── */
+  .donut-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .donut-card {
+    background: var(--charcoal);
+    border-radius: 10px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .donut-card-title {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .donut-card.baja .donut-card-title { color: var(--gold); }
+  .donut-card.redmond .donut-card-title { color: var(--redmond); }
+  .donut-card.celtic .donut-card-title { color: var(--celtic); }
+
+  .donut-wrap {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    flex-shrink: 0;
+  }
+  .donut-center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+    width: 100px;
+  }
+  .dc-rev {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 19px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+  .dc-label {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+  }
+
+  .donut-breakdown {
+    width: 100%;
+    margin-top: 20px;
+  }
+  .db-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .db-row:last-child { border-bottom: none; }
+  .db-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .db-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .db-name { color: var(--light-grey); }
+  .db-right { display: flex; align-items: baseline; gap: 8px; }
+  .db-pct {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 15px;
+    color: var(--white);
+  }
+  .db-rev { font-size: 11px; color: var(--mid-grey); }
+
+  /* ── CHART GRID ── */
+  .chart-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  /* ── INSIGHTS ── */
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .insight-card {
+    background: var(--charcoal);
+    border-radius: 10px;
+    padding: 24px;
+    border-left: 3px solid var(--red);
+  }
+  .insight-tag {
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .insight-number {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 32px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .insight-headline {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 13px;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+  .insight-body {
+    font-size: 12px;
+    color: var(--mid-grey);
+    line-height: 1.65;
+  }
+  .insight-body strong {
+    color: var(--light-grey);
+    font-weight: 600;
+  }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    background: var(--charcoal);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .table-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .table-header-title {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--mid-grey);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .filter-tabs {
+    display: flex;
+    gap: 6px;
+  }
+  .filter-tab {
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--mid-grey);
+    transition: all 0.15s;
+    font-family: 'Archivo', sans-serif;
+  }
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead th {
+    text-align: left;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    padding: 10px 16px;
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid var(--border);
+  }
+  thead th:not(:first-child) { text-align: right; }
+
+  tbody td {
+    padding: 12px 16px;
+    color: var(--light-grey);
+    border-bottom: 1px solid rgba(255,255,255,0.035);
+    vertical-align: middle;
+  }
+  tbody td:not(:first-child):not(:nth-child(2)):not(:nth-child(3)) { text-align: right; }
+  tbody tr:hover td { background: rgba(255,255,255,0.015); }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .brand-badge {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .brand-badge.baja { color: var(--gold); }
+  .brand-badge.redmond { color: var(--redmond); }
+  .brand-badge.celtic { color: var(--celtic); }
+
+  .cat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 3px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .cat-pill.bag { background: rgba(204,17,0,0.12); color: #FF4433; }
+  .cat-pill.shaker { background: rgba(176,176,176,0.1); color: #C0C0C0; }
+  .cat-pill.season { background: rgba(212,175,55,0.12); color: var(--gold); }
+
+  .num-bold {
+    font-family: 'Archivo Black', sans-serif;
+    color: var(--white);
+  }
+  .num-muted { color: var(--mid-grey); }
+
+  .pct-cell {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .pct-bar-track {
+    width: 60px;
+    height: 4px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .pct-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-left { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid-grey); }
+  .footer-right { font-family: 'Archivo Black', sans-serif; font-size: 11px; color: var(--red); letter-spacing: 0.08em; }
+
+  /* hidden rows for filter */
+  tr.hidden { display: none; }
+
+  /* ── CROSS-BRAND TABLE ── */
+  .cb-table-wrap { overflow-x: auto; background: var(--charcoal); border-radius: 10px; }
+
+  .cb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    min-width: 960px;
+  }
+
+  /* Brand group header row */
+  .cb-table thead tr.brand-header-row th {
+    text-align: center;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 16px 12px 12px;
+    border-bottom: none;
+    background: rgba(255,255,255,0.02);
+  }
+  .cb-table thead tr.brand-header-row th.product-col-head {
+    text-align: left;
+    color: var(--mid-grey);
+    vertical-align: bottom;
+    padding-bottom: 10px;
+    font-family: 'Archivo', sans-serif;
+    font-weight: 600;
+    font-size: 9px;
+    letter-spacing: 0.16em;
+  }
+  .cb-table thead th.bh-baja   { color: var(--gold);    border-top: 3px solid var(--gold);    }
+  .cb-table thead th.bh-redmond { color: var(--redmond); border-top: 3px solid var(--redmond); }
+  .cb-table thead th.bh-celtic  { color: var(--celtic);  border-top: 3px solid var(--celtic);  }
+
+  /* Sub-column header row */
+  .cb-table thead tr.sub-header-row th {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid-grey);
+    font-weight: 600;
+    font-family: 'Archivo', sans-serif;
+    padding: 7px 10px 9px;
+    text-align: right;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.015);
+    white-space: nowrap;
+  }
+  .cb-table thead tr.sub-header-row th:first-child { text-align: left; }
+
+  /* Category divider row */
+  .cb-table tr.cat-divider td {
+    padding: 7px 14px;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-family: 'Archivo Black', sans-serif;
+    color: var(--mid-grey);
+    background: rgba(255,255,255,0.025);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .cb-table tr.cat-divider.bag-div td     { color: #FF5544; background: rgba(204,17,0,0.06); border-color: rgba(204,17,0,0.18); }
+  .cb-table tr.cat-divider.shaker-div td  { color: #C0C0C0; background: rgba(180,180,180,0.04); }
+  .cb-table tr.cat-divider.season-div td  { color: var(--gold); background: rgba(212,175,55,0.05); border-color: rgba(212,175,55,0.15); }
+
+  /* Data rows */
+  .cb-table tbody td {
+    padding: 11px 10px;
+    color: var(--light-grey);
+    border-bottom: 1px solid rgba(255,255,255,0.035);
+    text-align: right;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .cb-table tbody td:first-child { text-align: left; }
+  .cb-table tbody tr:hover td { background: rgba(255,255,255,0.015); }
+
+  /* Product name cell */
+  .cb-table td.prod-name {
+    font-weight: 600;
+    color: var(--white);
+    padding-left: 20px;
+    font-size: 12px;
+  }
+  .cb-table td.prod-name.indent { padding-left: 28px; color: var(--light-grey); font-weight: 400; }
+
+  /* Number emphasis */
+  .cb-table td.n-bold { font-family: 'Archivo Black', sans-serif; color: var(--white); font-size: 12px; }
+  .cb-table td.n-muted { color: var(--mid-grey); }
+
+  /* Brand group separator (left border) */
+  .cb-table td.grp-sep, .cb-table th.grp-sep { border-left: 1px solid rgba(255,255,255,0.07); }
+
+  /* Subtotal row */
+  .cb-table tr.subtotal-row td {
+    background: rgba(255,255,255,0.04);
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 11px;
+    color: var(--white);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 2px solid rgba(255,255,255,0.05);
+    padding: 10px 10px;
+  }
+  .cb-table tr.subtotal-row td:first-child {
+    color: var(--mid-grey);
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding-left: 20px;
+  }
+
+  /* Grand total row */
+  .cb-table tr.grand-total-row td {
+    background: rgba(204,17,0,0.06);
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 13px;
+    color: var(--white);
+    border-top: 2px solid var(--red);
+    padding: 13px 10px;
+  }
+  .cb-table tr.grand-total-row td:first-child {
+    color: var(--red);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="bad-wordmark">
+    <span class="bad-word">BAD</span>
+    <span class="marketing-word">Marketing</span>
+  </div>
+  <div class="header-center">
+    <p class="report-eyebrow">Competitive Intelligence Report</p>
+    <h1 class="report-title">Sea Salt Category Landscape</h1>
+  </div>
+  <div class="header-right">
+    <p class="header-meta-label">Client</p>
+    <p class="header-meta-value">Baja Gold Mineral Sea Salt</p>
+    <p class="header-meta-label">Prepared By</p>
+    <p class="header-meta-value">BAD Marketing · Amazon Department</p>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- 01 BRAND OVERVIEW -->
+  <section class="section">
+    <p class="section-eyebrow">01 — Brand Overview</p>
+    <h2 class="section-title">Performance At A Glance</h2>
+    <div class="kpi-grid">
+
+      <!-- Baja Gold -->
+      <div class="brand-kpi baja">
+        <p class="kpi-brand-name">Baja Gold Mineral Sea Salt</p>
+        <p class="kpi-revenue">$791,458</p>
+        <p class="kpi-revenue-label">Estimated Total Revenue</p>
+        <div class="kpi-stats">
+          <div class="kpi-stat">
+            <p class="kpi-stat-val">46,200</p>
+            <p class="kpi-stat-label">Units Sold</p>
+          </div>
+          <div class="kpi-stat">
+            <p class="kpi-stat-val">7</p>
+            <p class="kpi-stat-label">Active SKUs</p>
+          </div>
+          <div class="kpi-stat">
+            <p class="kpi-stat-val">$17.13</p>
+            <p class="kpi-stat-label">Blended ASP</p>
+          </div>
+          <div class="kpi-stat">
+            <p class="kpi-stat-val">#1</p>
+            <p class="kpi-stat-label">Revenue Rank</p>
+          </div>
+        </div>
+        <div class="market-share-row">
+          <span class="ms-label">3-Brand Share</span>
+          <div class="ms-bar-track">
+            <div class="ms-bar-fill" style="width:46.7%;background:var(--gold)"></div>
+          </div>
+          <span class="ms-pct">46.7%</span>
+        </div>
+      </div>
+
+      <!-- Redmond -->
+      <div class="brand-kpi redmond">
+        <p class="kpi-brand-name">Redmond Real Salt</p>
+        <p class="kpi-revenue">$375,072</p>
+        <p class="kpi-revenue-label">Estimated Total Revenue</p>
+        <div class="kpi-stats">
+          <div class="kpi-stat">
+            <p class="kpi-stat-val">39,650</p>
+            <p class="kpi-stat-label">Units Sold</p>
+          </div>
+          <div class="kpi-stat">
+            <p class="kpi-stat-val">8</p>
+            <p class="kpi-stat-label">Active SKUs</p>
+          </div>
+          <div class="kpi-stat">
+            <p class="kpi-stat-val">$9.46</p>
+            <p class="kpi-stat-label">Blended ASP</p>
+          </div>
+          <div class="kpi-stat">
+            <p class="kpi-stat-val">#3</p>
+            <p class="kpi-stat-label">Revenue Rank</p>
+          </div>
+        </div>
+        <div class="market-share-row">
+          <span class="ms-label">3-Brand Share</span>
+          <div class="ms-bar-track">
+            <div class="ms-bar-fill" style="width:22.1%;background:var(--redmond)"></div>
+          </div>
+          <span class="ms-pct">22.1%</span>
+        </div>
+      </div>
+
+      <!-- Celtic -->
+      <div class="brand-kpi celtic">
+        <p class="kpi-brand-name">Celtic Sea Salt</p>
+        <p class="kpi-revenue">$528,111</p>
+        <p class="kpi-revenue-label">Estimated Total Revenue</p>
+        <div class="kpi-stats">
+          <div class="kpi-stat">
+            <p class="kpi-stat-val">43,800</p>
+            <p class="kpi-stat-label">Units Sold</p>
+          </div>
+          <div class="kpi-stat">
+            <p class="kpi-stat-val">2</p>
+            <p class="kpi-stat-label">Active SKUs</p>
+          </div>
+          <div class="kpi-stat">
+            <p class="kpi-stat-val">$12.06</p>
+            <p class="kpi-stat-label">Blended ASP</p>
+          </div>
+          <div class="kpi-stat">
+            <p class="kpi-stat-val">#2</p>
+            <p class="kpi-stat-label">Revenue Rank</p>
+          </div>
+        </div>
+        <div class="market-share-row">
+          <span class="ms-label">3-Brand Share</span>
+          <div class="ms-bar-track">
+            <div class="ms-bar-fill" style="width:31.2%;background:var(--celtic)"></div>
+          </div>
+          <span class="ms-pct">31.2%</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 CATEGORY MIX -->
+  <section class="section">
+    <p class="section-eyebrow">02 — Category Mix</p>
+    <h2 class="section-title">Revenue Breakdown By Product Category</h2>
+    <div class="legend-row">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--cat-bag)"></div>Bagged Salt</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--cat-shaker)"></div>Shaker Salt</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--cat-season)"></div>Seasoning Blends</div>
+    </div>
+    <div class="donut-grid">
+
+      <!-- Baja -->
+      <div class="donut-card baja">
+        <p class="donut-card-title">Baja Gold Mineral Sea Salt</p>
+        <div class="donut-wrap">
+          <canvas id="donutBaja" width="190" height="190"></canvas>
+          <div class="donut-center">
+            <p class="dc-rev">$791K</p>
+            <p class="dc-label">Total Rev</p>
+          </div>
+        </div>
+        <div class="donut-breakdown">
+          <div class="db-row">
+            <div class="db-left"><div class="db-dot" style="background:var(--cat-bag)"></div><span class="db-name">Bagged Salt</span></div>
+            <div class="db-right"><span class="db-pct">94.7%</span><span class="db-rev">$749,490</span></div>
+          </div>
+          <div class="db-row">
+            <div class="db-left"><div class="db-dot" style="background:var(--cat-shaker)"></div><span class="db-name">Shaker Salt</span></div>
+            <div class="db-right"><span class="db-pct">3.0%</span><span class="db-rev">$23,980</span></div>
+          </div>
+          <div class="db-row">
+            <div class="db-left"><div class="db-dot" style="background:var(--cat-season)"></div><span class="db-name">Seasonings</span></div>
+            <div class="db-right"><span class="db-pct">2.3%</span><span class="db-rev">$17,988</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Redmond -->
+      <div class="donut-card redmond">
+        <p class="donut-card-title">Redmond Real Salt</p>
+        <div class="donut-wrap">
+          <canvas id="donutRedmond" width="190" height="190"></canvas>
+          <div class="donut-center">
+            <p class="dc-rev">$375K</p>
+            <p class="dc-label">Total Rev</p>
+          </div>
+        </div>
+        <div class="donut-breakdown">
+          <div class="db-row">
+            <div class="db-left"><div class="db-dot" style="background:var(--cat-bag)"></div><span class="db-name">Bagged Salt</span></div>
+            <div class="db-right"><span class="db-pct">65.9%</span><span class="db-rev">$247,200</span></div>
+          </div>
+          <div class="db-row">
+            <div class="db-left"><div class="db-dot" style="background:var(--cat-shaker)"></div><span class="db-name">Shaker Salt</span></div>
+            <div class="db-right"><span class="db-pct" style="color:var(--redmond)">30.7%</span><span class="db-rev">$115,320</span></div>
+          </div>
+          <div class="db-row">
+            <div class="db-left"><div class="db-dot" style="background:var(--cat-season)"></div><span class="db-name">Seasonings</span></div>
+            <div class="db-right"><span class="db-pct">3.3%</span><span class="db-rev">$12,552</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Celtic -->
+      <div class="donut-card celtic">
+        <p class="donut-card-title">Celtic Sea Salt</p>
+        <div class="donut-wrap">
+          <canvas id="donutCeltic" width="190" height="190"></canvas>
+          <div class="donut-center">
+            <p class="dc-rev">$528K</p>
+            <p class="dc-label">Total Rev</p>
+          </div>
+        </div>
+        <div class="donut-breakdown">
+          <div class="db-row">
+            <div class="db-left"><div class="db-dot" style="background:var(--cat-bag)"></div><span class="db-name">Bagged Salt</span></div>
+            <div class="db-right"><span class="db-pct">95.9%</span><span class="db-rev">$506,337</span></div>
+          </div>
+          <div class="db-row">
+            <div class="db-left"><div class="db-dot" style="background:var(--cat-shaker)"></div><span class="db-name">Shaker Salt</span></div>
+            <div class="db-right"><span class="db-pct">4.1%</span><span class="db-rev">$21,775</span></div>
+          </div>
+          <div class="db-row">
+            <div class="db-left"><div class="db-dot" style="background:var(--cat-season)"></div><span class="db-name">Seasonings</span></div>
+            <div class="db-right"><span class="db-pct" style="color:var(--mid-grey)">—</span><span class="db-rev">No SKUs</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 03 HEAD-TO-HEAD CHARTS -->
+  <section class="section">
+    <p class="section-eyebrow">03 — Head-To-Head</p>
+    <h2 class="section-title">Cross-Brand Category Comparison</h2>
+    <div class="chart-grid-2">
+      <div class="card">
+        <p class="card-title">% Of Brand Revenue — By Category</p>
+        <canvas id="chartRevPct" height="260"></canvas>
+      </div>
+      <div class="card">
+        <p class="card-title">Unit Volume — By Category</p>
+        <canvas id="chartUnits" height="260"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 PRICING -->
+  <section class="section">
+    <p class="section-eyebrow">04 — Pricing</p>
+    <h2 class="section-title">Average Selling Price By Product Type</h2>
+    <div class="card">
+      <p class="card-title">Average Unit Price By Category &amp; Brand (USD)</p>
+      <canvas id="chartASP" height="170"></canvas>
+    </div>
+  </section>
+
+  <!-- 05 INSIGHTS -->
+  <section class="section">
+    <p class="section-eyebrow">05 — Strategic Insights</p>
+    <h2 class="section-title">Key Takeaways For Baja Gold</h2>
+    <div class="insights-grid">
+
+      <div class="insight-card">
+        <p class="insight-tag">Market Position</p>
+        <p class="insight-number">46.7%</p>
+        <p class="insight-headline">Category Revenue Leader</p>
+        <p class="insight-body">Baja Gold captures <strong>46.7%</strong> of combined 3-brand revenue — more than <strong>$263K ahead of Celtic</strong> and more than <strong>2× Redmond</strong>. The brand punches above both on a per-SKU basis.</p>
+      </div>
+
+      <div class="insight-card">
+        <p class="insight-tag">Pricing Power</p>
+        <p class="insight-number">2.1×</p>
+        <p class="insight-headline">Bag Price Premium Over Redmond</p>
+        <p class="insight-body">Baja's bagged salt averages <strong>$17.43/unit</strong> vs. Redmond's <strong>$8.24</strong> and Celtic's <strong>$12.07</strong>. That 2.1× premium over Redmond validates Baja's positioning as the quality-first mineral salt.</p>
+      </div>
+
+      <div class="insight-card">
+        <p class="insight-tag">Opportunity Gap</p>
+        <p class="insight-number">4.4×</p>
+        <p class="insight-headline">Redmond's Shaker Unit Lead</p>
+        <p class="insight-body">Redmond moves <strong>8,800 shaker units</strong> — 4.4× Baja's 2,000 — generating <strong>$115K in shaker revenue</strong>, 4.8× Baja's $24K. Their 2-pack ($109K) alone drives nearly 3× Baja's entire shaker category.</p>
+      </div>
+
+      <div class="insight-card">
+        <p class="insight-tag">Catalog Depth</p>
+        <p class="insight-number">7 SKUs</p>
+        <p class="insight-headline">Widest Product Line-Up</p>
+        <p class="insight-body">Baja is the only brand with an active <strong>seasoning blend portfolio</strong> (5 flavors, $17,988 rev) alongside top-tier pricing and market-leading bag revenue. Celtic runs just <strong>2 SKUs</strong> — high efficiency, zero expansion runway.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 06 FULL TABLE -->
+  <section class="section">
+    <p class="section-eyebrow">06 — Product Data</p>
+    <h2 class="section-title" style="margin-bottom:0">Full SKU Breakdown — Brand Comparison</h2>
+
+    <div class="cb-table-wrap" style="margin-top:24px">
+      <table class="cb-table">
+        <thead>
+          <!-- Row 1: Brand group headers -->
+          <tr class="brand-header-row">
+            <th class="product-col-head" rowspan="2" style="min-width:170px">Product</th>
+            <th colspan="4" class="bh-baja">Baja Gold Mineral Sea Salt</th>
+            <th colspan="4" class="bh-redmond grp-sep">Redmond Real Salt</th>
+            <th colspan="4" class="bh-celtic grp-sep">Celtic Sea Salt</th>
+          </tr>
+          <!-- Row 2: Sub-column headers -->
+          <tr class="sub-header-row">
+            <th>Units</th><th>Avg $</th><th>Revenue</th><th>% Share</th>
+            <th class="grp-sep">Units</th><th>Avg $</th><th>Revenue</th><th>% Share</th>
+            <th class="grp-sep">Units</th><th>Avg $</th><th>Revenue</th><th>% Share</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- ── BAGGED SALT ── -->
+          <tr class="cat-divider bag-div">
+            <td colspan="13">▸ Bagged Salt</td>
+          </tr>
+          <tr>
+            <td class="prod-name indent">Salt Bag</td>
+            <td class="n-bold">43,000</td><td>$17.43</td><td class="n-bold">$749,490</td><td>94.70%</td>
+            <td class="n-bold grp-sep">30,000</td><td>$8.24</td><td class="n-bold">$247,200</td><td>65.91%</td>
+            <td class="n-bold grp-sep">41,950</td><td>$12.07</td><td class="n-bold">$506,337</td><td>95.88%</td>
+          </tr>
+          <tr class="subtotal-row">
+            <td>Category Total</td>
+            <td>43,000</td><td>$17.43</td><td>$749,490</td><td>94.70%</td>
+            <td class="grp-sep">30,000</td><td>$8.24</td><td>$247,200</td><td>65.91%</td>
+            <td class="grp-sep">41,950</td><td>$12.07</td><td>$506,337</td><td>95.88%</td>
+          </tr>
+
+          <!-- ── SHAKER SALT ── -->
+          <tr class="cat-divider shaker-div">
+            <td colspan="13">▸ Shaker Salt</td>
+          </tr>
+          <tr>
+            <td class="prod-name indent">Salt Shaker</td>
+            <td class="n-bold">2,000</td><td>$11.99</td><td class="n-bold">$23,980</td><td>3.03%</td>
+            <td class="n-bold grp-sep">800</td><td>$7.25</td><td class="n-bold">$5,800</td><td>1.55%</td>
+            <td class="n-bold grp-sep">1,850</td><td>$11.77</td><td class="n-bold">$21,775</td><td>4.12%</td>
+          </tr>
+          <tr>
+            <td class="prod-name indent">Salt Shaker 2-Pack</td>
+            <td class="n-muted">—</td><td class="n-muted">—</td><td class="n-muted">—</td><td class="n-muted">—</td>
+            <td class="n-bold grp-sep">8,000</td><td>$13.69</td><td class="n-bold">$109,520</td><td>29.20%</td>
+            <td class="n-muted grp-sep">—</td><td class="n-muted">—</td><td class="n-muted">—</td><td class="n-muted">—</td>
+          </tr>
+          <tr class="subtotal-row">
+            <td>Category Total</td>
+            <td>2,000</td><td>$11.99</td><td>$23,980</td><td>3.03%</td>
+            <td class="grp-sep">8,800</td><td>$13.10</td><td>$115,320</td><td>30.75%</td>
+            <td class="grp-sep">1,850</td><td>$11.77</td><td>$21,775</td><td>4.12%</td>
+          </tr>
+
+          <!-- ── SEASONING BLENDS ── -->
+          <tr class="cat-divider season-div">
+            <td colspan="13">▸ Seasoning Blends</td>
+          </tr>
+          <tr>
+            <td class="prod-name indent">Steak Seasoning</td>
+            <td class="n-bold">500</td><td>$14.99</td><td class="n-bold">$7,495</td><td>0.95%</td>
+            <td class="n-bold grp-sep">200</td><td>$13.89</td><td class="n-bold">$2,778</td><td>0.74%</td>
+            <td class="n-muted grp-sep">—</td><td class="n-muted">—</td><td class="n-muted">—</td><td class="n-muted">—</td>
+          </tr>
+          <tr>
+            <td class="prod-name indent">Seasoned Salt</td>
+            <td class="n-bold">300</td><td>$14.99</td><td class="n-bold">$4,497</td><td>0.57%</td>
+            <td class="n-bold grp-sep">300</td><td>$16.54</td><td class="n-bold">$4,962</td><td>1.32%</td>
+            <td class="n-muted grp-sep">—</td><td class="n-muted">—</td><td class="n-muted">—</td><td class="n-muted">—</td>
+          </tr>
+          <tr>
+            <td class="prod-name indent">Chili Lime</td>
+            <td class="n-bold">100</td><td>$14.99</td><td class="n-bold">$1,499</td><td>0.19%</td>
+            <td class="n-bold grp-sep">200</td><td>$13.89</td><td class="n-bold">$2,778</td><td>0.74%</td>
+            <td class="n-muted grp-sep">—</td><td class="n-muted">—</td><td class="n-muted">—</td><td class="n-muted">—</td>
+          </tr>
+          <tr>
+            <td class="prod-name indent">BBQ</td>
+            <td class="n-bold">100</td><td>$14.99</td><td class="n-bold">$1,499</td><td>0.19%</td>
+            <td class="n-bold grp-sep">100</td><td>$13.89</td><td class="n-bold">$1,389</td><td>0.37%</td>
+            <td class="n-muted grp-sep">—</td><td class="n-muted">—</td><td class="n-muted">—</td><td class="n-muted">—</td>
+          </tr>
+          <tr>
+            <td class="prod-name indent">Garlic Salt</td>
+            <td class="n-bold">200</td><td>$14.99</td><td class="n-bold">$2,998</td><td>0.38%</td>
+            <td class="n-bold grp-sep">50</td><td>$12.89</td><td class="n-bold">$645</td><td>0.17%</td>
+            <td class="n-muted grp-sep">—</td><td class="n-muted">—</td><td class="n-muted">—</td><td class="n-muted">—</td>
+          </tr>
+          <tr class="subtotal-row">
+            <td>Category Total</td>
+            <td>1,200</td><td>$14.99</td><td>$17,988</td><td>2.27%</td>
+            <td class="grp-sep">850</td><td>$14.77</td><td>$12,552</td><td>3.35%</td>
+            <td class="n-muted grp-sep">—</td><td class="n-muted">—</td><td class="n-muted">—</td><td class="n-muted">—</td>
+          </tr>
+
+          <!-- ── GRAND TOTAL ── -->
+          <tr class="grand-total-row">
+            <td>Grand Total</td>
+            <td>46,200</td><td>$17.13</td><td>$791,458</td><td>100%</td>
+            <td class="grp-sep">39,650</td><td>$9.46</td><td>$375,072</td><td>100%</td>
+            <td class="grp-sep">43,800</td><td>$12.06</td><td>$528,111</td><td>100%</td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p class="footer-left">BAD Marketing &nbsp;·&nbsp; Amazon Department &nbsp;·&nbsp; Confidential — For Client Use Only</p>
+  <p class="footer-right">BOLD AND DISRUPTIVE</p>
+</footer>
+
+<script>
+  Chart.defaults.color = '#8A8A8A';
+  Chart.defaults.font.family = "'Archivo', sans-serif";
+  Chart.defaults.font.size = 11;
+
+  const BAJA    = '#D4AF37';
+  const REDMOND = '#E07B39';
+  const CELTIC  = '#5C9E6B';
+  const CAT_BAG = '#CC1100';
+  const CAT_SHA = '#B0B0B0';
+  const CAT_SEA = '#D4AF37';
+
+  const TOOLTIP_OPTS = {
+    backgroundColor: '#1A1A1A',
+    borderColor: '#333',
+    borderWidth: 1,
+    titleColor: '#fff',
+    bodyColor: '#CCCCCC',
+    padding: 10,
+    cornerRadius: 6,
+  };
+
+  const GRID_STYLE = { color: 'rgba(255,255,255,0.05)' };
+  const TICK_STYLE = { color: '#8A8A8A' };
+
+  /* ── DONUTS ── */
+  function makeDonut(id, data, colors) {
+    new Chart(document.getElementById(id).getContext('2d'), {
+      type: 'doughnut',
+      data: {
+        datasets: [{
+          data,
+          backgroundColor: colors,
+          borderColor: '#1A1A1A',
+          borderWidth: 4,
+          hoverOffset: 6,
+        }]
+      },
+      options: {
+        cutout: '72%',
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            ...TOOLTIP_OPTS,
+            callbacks: {
+              label: ctx => {
+                const labels = ['Bagged Salt', 'Shaker Salt', 'Seasonings'];
+                return '  ' + labels[ctx.dataIndex] + ': ' + ctx.parsed.toFixed(1) + '%';
+              }
+            }
+          }
+        },
+        animation: { animateRotate: true, duration: 900, easing: 'easeInOutCubic' }
+      }
+    });
+  }
+
+  makeDonut('donutBaja',    [94.70, 3.03, 2.27],  [CAT_BAG, CAT_SHA, CAT_SEA]);
+  makeDonut('donutRedmond', [65.91, 30.75, 3.35], [CAT_BAG, CAT_SHA, CAT_SEA]);
+  makeDonut('donutCeltic',  [95.88, 4.12, 0.001], [CAT_BAG, CAT_SHA, '#2A2A2A']);
+
+  /* ── REVENUE % BAR ── */
+  new Chart(document.getElementById('chartRevPct').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['Bagged Salt', 'Shaker Salt', 'Seasonings'],
+      datasets: [
+        { label: 'Baja Gold', data: [94.70, 3.03, 2.27],  backgroundColor: 'rgba(212,175,55,0.85)',  borderRadius: 4 },
+        { label: 'Redmond',   data: [65.91, 30.75, 3.35], backgroundColor: 'rgba(224,123,57,0.85)', borderRadius: 4 },
+        { label: 'Celtic',    data: [95.88, 4.12,  0],    backgroundColor: 'rgba(92,158,107,0.85)', borderRadius: 4 },
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'top', labels: { boxWidth: 11, boxHeight: 11, padding: 16, color: '#CCCCCC' } },
+        tooltip: { ...TOOLTIP_OPTS, callbacks: { label: ctx => '  ' + ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1) + '%' } }
+      },
+      scales: {
+        x: { grid: GRID_STYLE, ticks: TICK_STYLE },
+        y: { grid: GRID_STYLE, ticks: { ...TICK_STYLE, callback: v => v + '%' }, max: 100 }
+      }
+    }
+  });
+
+  /* ── UNIT VOLUME BAR ── */
+  new Chart(document.getElementById('chartUnits').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['Bagged Salt', 'Shaker Salt', 'Seasonings'],
+      datasets: [
+        { label: 'Baja Gold', data: [43000, 2000,  1200], backgroundColor: 'rgba(212,175,55,0.85)',  borderRadius: 4 },
+        { label: 'Redmond',   data: [30000, 8800,  850],  backgroundColor: 'rgba(224,123,57,0.85)', borderRadius: 4 },
+        { label: 'Celtic',    data: [41950, 1850,  0],    backgroundColor: 'rgba(92,158,107,0.85)', borderRadius: 4 },
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'top', labels: { boxWidth: 11, boxHeight: 11, padding: 16, color: '#CCCCCC' } },
+        tooltip: { ...TOOLTIP_OPTS, callbacks: { label: ctx => '  ' + ctx.dataset.label + ': ' + ctx.parsed.y.toLocaleString() + ' units' } }
+      },
+      scales: {
+        x: { grid: GRID_STYLE, ticks: TICK_STYLE },
+        y: { grid: GRID_STYLE, ticks: { ...TICK_STYLE, callback: v => v >= 1000 ? (v/1000) + 'K' : v } }
+      }
+    }
+  });
+
+  /* ── AVG PRICE BAR ── */
+  new Chart(document.getElementById('chartASP').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['Bagged Salt', 'Shaker Salt (Blended)', 'Seasonings (Blended)'],
+      datasets: [
+        { label: 'Baja Gold', data: [17.43, 11.99, 14.99], backgroundColor: 'rgba(212,175,55,0.85)',  borderRadius: 4 },
+        { label: 'Redmond',   data: [8.24,  13.10, 14.77], backgroundColor: 'rgba(224,123,57,0.85)', borderRadius: 4 },
+        { label: 'Celtic',    data: [12.07, 11.77, null],  backgroundColor: 'rgba(92,158,107,0.85)', borderRadius: 4 },
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'top', labels: { boxWidth: 11, boxHeight: 11, padding: 16, color: '#CCCCCC' } },
+        tooltip: {
+          ...TOOLTIP_OPTS,
+          callbacks: {
+            label: ctx => ctx.parsed.y === null
+              ? '  ' + ctx.dataset.label + ': No SKUs'
+              : '  ' + ctx.dataset.label + ': $' + ctx.parsed.y.toFixed(2)
+          }
+        }
+      },
+      scales: {
+        x: { grid: GRID_STYLE, ticks: TICK_STYLE },
+        y: { grid: GRID_STYLE, ticks: { ...TICK_STYLE, callback: v => '$' + v.toFixed(2) } }
+      }
+    }
+  });
+
+  /* ── TABLE FILTER ── */
+  function filterTable(brand, btn) {
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#tableBody tr').forEach(row => {
+      if (brand === 'all' || row.dataset.brand === brand) {
+        row.classList.remove('hidden');
+      } else {
+        row.classList.add('hidden');
+      }
+    });
+  }
+</script>
+</body>
+</html>
